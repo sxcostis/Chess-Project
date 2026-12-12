@@ -9,8 +9,19 @@ public class ChessBoard {
     public ChessBoard() {
         scachiera = new Piece[8][8];
         setUpChessBoard();
+        printBoardByRow(scachiera);
 
-        System.out.println(Arrays.deepToString(scachiera));
+        Pawn p = (Pawn) scachiera[3][0];
+        System.out.println(p.canAttack(scachiera));
+
+
+        printBoardByRow(scachiera);
+    }
+
+    private void printBoardByRow(Piece[][] board) {
+        for (int row = 0; row < board.length; row++) {
+            System.out.println("Riga " + row + ": " + Arrays.toString(board[row]));
+        }
     }
 
 
@@ -41,5 +52,7 @@ public class ChessBoard {
             scachiera[1][i] = new Pawn( new PiecePosition(1, i),1);
             scachiera[6][i] = new Pawn( new PiecePosition(6, i),0);
         }
+        scachiera[3][0] = new Pawn( new PiecePosition(3, 0),1);
+        scachiera[4][1] = new King( new PiecePosition(4, 1),0);
     }
 }

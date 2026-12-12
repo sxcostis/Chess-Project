@@ -20,4 +20,6 @@ public class Piece
     {
         return color;
     }
+
+    public void setPosition(PiecePosition position) { this.position = position; }
 }
